@@ -747,12 +747,12 @@ defmodule JokersWeb.GameLive.Show do
   defp new_moves_note(1), do: "(1 new move)"
   defp new_moves_note(count), do: "(#{count} new moves)"
 
-  # a 5th discard in a row brings a marble out, if one can come out
+  # a 5th discard in a row brings a marble out; only worth mentioning when one can come out
   defp fifth_discard_note(view, color) do
     if view.discard_counts[color] == 4 do
       case Board.come_out(view.board, Board.acting_color(view.board, color)) do
         {:ok, _board} -> "This is your 5th discard in a row, so a marble comes out."
-        :error -> "This is your 5th discard in a row."
+        :error -> nil
       end
     end
   end

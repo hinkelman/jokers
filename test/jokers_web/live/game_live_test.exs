@@ -248,7 +248,7 @@ defmodule JokersWeb.GameLiveTest do
     assert html =~ ~r/Face cards played.*?>\s*1\s*<.*?>\s*0\s*</s
   end
 
-  test "the 5th discard only promises a marble when one can come out", %{conn: conn} do
+  test "the 5th discard is only mentioned when a marble can come out", %{conn: conn} do
     conn = init_test_session(conn, %{player_id: "ann"})
     id = start_game(deck: List.duplicate(@five, 162))
     [{pid, _}] = Registry.lookup(Jokers.GameRegistry, id)
@@ -267,7 +267,6 @@ defmodule JokersWeb.GameLiveTest do
 
     {:ok, red, _html} = live(conn, ~p"/games/#{id}?color=red")
     assert render(red) =~ "None of your cards can be played"
-    assert render(red) =~ "This is your 5th discard in a row."
-    refute render(red) =~ "so a marble comes out"
+    refute render(red) =~ "5th discard"
   end
 end
