@@ -72,6 +72,8 @@ defmodule Jokers.Game do
     dealer = Keyword.get(opts, :dealer, List.last(board.seats))
     first = next_seat(board, dealer)
 
+    # each player gets six cards in a row rather than one at a time around the table; after a
+    # fair shuffle any six cards are as likely to be good as any other, so no seat is favored
     {hands, draw_pile} =
       board.seats
       |> rotate_to(first)
