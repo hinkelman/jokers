@@ -553,13 +553,7 @@ defmodule JokersWeb.GameLive.Show do
         <div>
           <p class="mb-2 text-sm font-semibold">Your hand</p>
           <div class="flex flex-wrap gap-2">
-            <.card
-              :for={{card, index} <- Enum.with_index(@view.hand)}
-              card={card}
-              selected={index == @selected_card}
-              phx-click="select_card"
-              phx-value-index={index}
-            />
+            <%!-- a drawn card goes on the front of the hand, so its placeholder does too --%>
             <div
               :if={@view.hidden_draw}
               id="hidden-draw"
@@ -568,6 +562,13 @@ defmodule JokersWeb.GameLive.Show do
             >
               ?
             </div>
+            <.card
+              :for={{card, index} <- Enum.with_index(@view.hand)}
+              card={card}
+              selected={index == @selected_card}
+              phx-click="select_card"
+              phx-value-index={index}
+            />
           </div>
           <p :if={@view.hidden_draw} class="mt-2 text-xs text-zinc-500">
             The card you drew shows once you can no longer undo your move.
